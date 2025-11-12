@@ -1,16 +1,23 @@
 const { db } = require('../config/db.config');
 
 // Registrar usuario
-exports.registrar = async ({ nombre, correo, contraseña }) => {
-  const [result] = await db.execute('INSERT INTO usuarios (nombre, correo, contraseña) VALUES (?, ?, ?)', [nombre, correo, contraseña]);
+// src/services/auth.service.js
+exports.registrar = async ({ nombre, correo, password }) => {
+  const [result] = await db.execute(
+    'INSERT INTO Usuarios (nombre, correo, password) VALUES (?, ?, ?)',
+    [nombre, correo, password]
+  );
   return { id_usuario: result.insertId, nombre, correo };
 };
 
-// Iniciar sesión
 exports.login = async ({ correo }) => {
-  const [rows] = await db.execute('SELECT id_usuario, nombre, correo, contraseña FROM usuarios WHERE correo = ?', [correo]);
+  const [rows] = await db.execute(
+    'SELECT id_usuario, nombre, correo, password FROM Usuarios WHERE correo = ?',
+    [correo]
+  );
   return rows[0] || null;
 };
+
 
 // Cerrar sesión
 exports.logout = async (id_usuario) => {

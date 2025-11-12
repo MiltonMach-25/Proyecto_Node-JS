@@ -1,7 +1,12 @@
+-- ===============================================
+-- BASE DE DATOS RELAXIFY - VERSIÓN FINAL COMPLETA
+-- ===============================================
+
 DROP DATABASE IF EXISTS RelaxifyDB;
 CREATE DATABASE RelaxifyDB;
 USE RelaxifyDB;
 
+-- Usuarios, Roles y Sesiones
 CREATE TABLE Usuarios (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(200) NOT NULL,
@@ -11,6 +16,21 @@ CREATE TABLE Usuarios (
     estado TINYINT(1) DEFAULT 1,
     creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+USE RelaxifyDB;
+
+CREATE TABLE IF NOT EXISTS Contenido (
+  id_contenido INT AUTO_INCREMENT PRIMARY KEY,
+  seccion VARCHAR(150),
+  titulo VARCHAR(255),
+  contenido TEXT,
+  creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO Contenido (seccion, titulo, contenido)
+VALUES 
+('Inicio','Sobre Relaxify','Relaxify: Bienestar mental mediante relajación digital adaptativa. Relaxify es un sistema creado para promover el equilibrio emocional y la salud mental mediante experiencias digitales de relajación. Combina técnicas guiadas, análisis adaptativo y herramientas de seguimiento.'),
+('Objetivos','Objetivos del proyecto','Objetivo general: Crear un sistema que promueva la salud mental a través de experiencias digitales adaptativas. Objetivos específicos: Diseñar la arquitectura técnica, implementar experiencias personalizadas, desarrollar el panel RelatSafe, pruebas, seguridad.');
 
 CREATE TABLE Roles (
     id_rol INT AUTO_INCREMENT PRIMARY KEY,
@@ -42,6 +62,7 @@ CREATE TABLE TokensAcceso (
     FOREIGN KEY (id_usuario) REFERENCES Usuarios(id_usuario)
 );
 
+-- Relaxify (Categorías, Actividades, Progreso)
 CREATE TABLE CategoriasRelax (
     id_categoria INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(150),
@@ -77,6 +98,7 @@ CREATE TABLE ProgresoRelax (
     FOREIGN KEY (id_actividad) REFERENCES ActividadesRelax(id_actividad)
 );
 
+-- Dispositivos y Datos Biométricos
 CREATE TABLE Dispositivos (
     id_dispositivo INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT,
@@ -95,6 +117,7 @@ CREATE TABLE DatosBiometricos (
     FOREIGN KEY (id_usuario) REFERENCES Usuarios(id_usuario)
 );
 
+-- Alertas
 CREATE TABLE TiposAlertas (
     id_tipo INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100),
@@ -112,6 +135,7 @@ CREATE TABLE Alertas (
     FOREIGN KEY (id_tipo) REFERENCES TiposAlertas(id_tipo)
 );
 
+-- Comunidades
 CREATE TABLE Comunidades (
     id_comunidad INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(150),
@@ -157,6 +181,7 @@ CREATE TABLE ComunidadReacciones (
     FOREIGN KEY (id_usuario) REFERENCES Usuarios(id_usuario)
 );
 
+-- Eventos
 CREATE TABLE Eventos (
     id_evento INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(180),
@@ -176,6 +201,7 @@ CREATE TABLE ParticipantesEvento (
     FOREIGN KEY (id_usuario) REFERENCES Usuarios(id_usuario)
 );
 
+-- Sistema y otros módulos
 CREATE TABLE ConfiguracionesSistema (
     id_config INT AUTO_INCREMENT PRIMARY KEY,
     clave VARCHAR(100) UNIQUE,

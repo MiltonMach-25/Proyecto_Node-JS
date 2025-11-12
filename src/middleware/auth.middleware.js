@@ -2,7 +2,7 @@
 
 const jwt = require("jsonwebtoken");
 
-module.exports = function (req, res, next) {
+module.exports = function (req, res, next) { 
 
     // 1. Verificar si llega el header Authorization
     const header = req.headers["authorization"];
